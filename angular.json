@@ -6,6 +6,11 @@
     "analytics": false
   },
   "newProjectRoot": "projects",
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "scss"
+    }
+  },
   "projects": {
     "cafeManagement": {
       "projectType": "application",
@@ -25,7 +30,16 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/material-theme.scss", "src/styles.css"]
+            "stylePreprocessorOptions": {
+              "sass": {
+                "silenceDeprecations": ["import", "global-builtin", "color-functions"]
+              }
+            },
+            "styles": [
+              "src/material-theme.scss", 
+              "src/styles.scss",
+              "public/assets/styles/style.scss"
+            ]
           },
           "configurations": {
             "production": {

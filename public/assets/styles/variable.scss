@@ -4,39 +4,39 @@ Author: Themedesigner
 Email: niravjoshi87@gmail.com
 File: scss
 */
-// Variables
-// @import url('https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700');
+@use 'sass:map';
+@use '@angular/material' as mat;
 
+// Variables
 $bodyfont: 'Poppins', sans-serif;
 $headingfont: 'Poppins', sans-serif;
 
-@import '~@angular/material/theming';
+/*Material Theme Colors (M2 API for Angular Material v18–v22)*/
+$mat-primary: mat.m2-define-palette(mat.$m2-purple-palette, 600);
+$mat-accent: mat.m2-define-palette(mat.$m2-purple-palette, 500);
+$mat-warn: mat.m2-define-palette(mat.$m2-red-palette, 500);
 
-/*Material Theme Colors*/
-
-$primary: mat-palette($mat-purple, 600);
-$accent: mat-palette($mat-purple, 500);
-$warn: mat-palette($mat-red, 500);
-$theme: mat-light-theme($primary, $accent, $warn);
-$background: map-get($theme, background);
-$foreground: map-get($theme, foreground);
-
-@include mat-core();
-
-$custom-typography: mat-typography-config(
+$custom-typography: mat.m2-define-typography-config(
   $font-family: 'Poppins, sans-serif'
 );
 
-// Override the typography in the core CSS.
-@include mat-core($custom-typography);
+$theme: mat.m2-define-light-theme((
+  color: (
+    primary: $mat-primary,
+    accent: $mat-accent,
+    warn: $mat-warn,
+  ),
+  typography: $custom-typography,
+  density: 0,
+));
 
-// Default Theme
-@include angular-material-theme($theme);
+$background: map.get($theme, background);
+$foreground: map.get($theme, foreground);
 
-// Dark Theme
+@include mat.core();
+@include mat.all-component-themes($theme);
 
 /*Theme Colors*/
-
 $topbar: #2196f3;
 $sidebar: #fff;
 $sidebar-white: #e5edef;

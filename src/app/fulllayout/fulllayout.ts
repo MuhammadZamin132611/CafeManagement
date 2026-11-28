@@ -8,7 +8,7 @@ import { RouterOutlet } from '@angular/router';
 @Component({
   imports: [MaterialModule, Header, Sidebar, RouterOutlet],
   selector: 'app-fulllayout',
-  styleUrl: './fulllayout.css',
+  styleUrl: './fulllayout.scss',
   templateUrl: './fulllayout.html',
 })
 export class Fulllayout implements OnDestroy, AfterViewInit {

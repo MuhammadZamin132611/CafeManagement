@@ -4,7 +4,7 @@ import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-sidebar',
-  styleUrl: './sidebar.css',
+  styleUrl: './sidebar.scss',
   templateUrl: './sidebar.html',
 })
 export class Sidebar implements OnDestroy {

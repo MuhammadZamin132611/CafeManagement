@@ -3,7 +3,7 @@ import { AfterViewInit, Component } from '@angular/core';
 @Component({
   imports: [],
   selector: 'app-dashboard',
-  styleUrl: './dashboard.css',
+  styleUrl: './dashboard.scss',
   templateUrl: './dashboard.html',
 })
 export class Dashboard implements AfterViewInit {
