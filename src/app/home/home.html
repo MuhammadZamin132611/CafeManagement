@@ -1,15 +1,20 @@
 <div class="bg-image"></div>
 <app-best-seller></app-best-seller>
 
-<div class="wrapper sticky">
+<div class="wrapper sticky !z-[99]">
     <nav class="navbar-fixed-top">
         <a href="#" class="logo">
             <mat-icon>storefront</mat-icon> Cafe Management System
         </a>
         <ul>
+            <li>
+                <a (click)="handleLoginAction()">Login</a>
+                <a (click)="handleSignupAction()">Signup</a>
+                <a (click)="handleForgotPasswordAction()">Fortgot Password</a>
+            </li>
         </ul>
     </nav>
 </div>
 <div class="footer" id="signup">
-    <h2>All right reserved @BTech Days</h2>
+    <h2>All right reserved @MD Zamin</h2>
 </div>

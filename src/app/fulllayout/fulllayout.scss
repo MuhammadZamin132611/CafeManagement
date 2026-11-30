@@ -1,0 +1,64 @@
+.main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    background-color: #7b1fa2 !important;
+    color: #ffffff !important;
+    height: 64px;
+    padding: 0 16px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 2;
+
+    .navbar-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .menu-btn,
+    mat-icon {
+        color: #ffffff !important;
+    }
+
+    .brand-title {
+        font-size: 18px;
+        font-weight: 500;
+        letter-spacing: 0.3px;
+    }
+
+    /* Pushes <app-header> to the far right (replaces fxFlex) */
+    .spacer {
+        flex: 1 1 auto;
+    }
+}
+
+.example-sidenav-container {
+    flex: 1;
+}
+
+.dark-sidebar {
+    width: 240px;
+    background-color: #ffffff;
+    border-right: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 12px;
+}
+
+.page-wrapper {
+    background-color: #eef5f9;
+}
+
+.page-content {
+    padding: 20px;
+}
+
+/* Hides title on extra-small screens (replaces fxShow="false" fxShow.gt-xs) */
+@media (max-width: 599px) {
+    .brand-title {
+        display: none;
+    }
+}

@@ -4026,7 +4026,7 @@ fieldset:disabled .btn {
 
 .dropdown-menu {
     position: absolute;
-    z-index: 1000;
+    z-index: 98;
     display: none;
     min-width: 10rem;
     padding: 0.5rem 0;
@@ -4709,7 +4709,7 @@ fieldset:disabled .btn {
     .navbar-expand-sm .offcanvas {
         position: inherit;
         bottom: 0;
-        z-index: 1000;
+        z-index: 98;
         flex-grow: 1;
         visibility: visible !important;
         background-color: transparent;
@@ -4773,7 +4773,7 @@ fieldset:disabled .btn {
     .navbar-expand-md .offcanvas {
         position: inherit;
         bottom: 0;
-        z-index: 1000;
+        z-index: 98;
         flex-grow: 1;
         visibility: visible !important;
         background-color: transparent;
@@ -4837,7 +4837,7 @@ fieldset:disabled .btn {
     .navbar-expand-lg .offcanvas {
         position: inherit;
         bottom: 0;
-        z-index: 1000;
+        z-index: 98;
         flex-grow: 1;
         visibility: visible !important;
         background-color: transparent;
@@ -4901,7 +4901,7 @@ fieldset:disabled .btn {
     .navbar-expand-xl .offcanvas {
         position: inherit;
         bottom: 0;
-        z-index: 1000;
+        z-index: 98;
         flex-grow: 1;
         visibility: visible !important;
         background-color: transparent;
@@ -4965,7 +4965,7 @@ fieldset:disabled .btn {
     .navbar-expand-xxl .offcanvas {
         position: inherit;
         bottom: 0;
-        z-index: 1000;
+        z-index: 98;
         flex-grow: 1;
         visibility: visible !important;
         background-color: transparent;
@@ -5028,7 +5028,7 @@ fieldset:disabled .btn {
 .navbar-expand .offcanvas {
     position: inherit;
     bottom: 0;
-    z-index: 1000;
+    z-index: 98;
     flex-grow: 1;
     visibility: visible !important;
     background-color: transparent;
@@ -12554,7 +12554,7 @@ header.masthead .masthead-heading {
 
 .timeline>li .timeline-image {
     position: absolute;
-    z-index: 100;
+    z-index: 98;
     left: 0;
     width: 80px;
     height: 80px;

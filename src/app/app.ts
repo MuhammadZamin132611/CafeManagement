@@ -1,8 +1,9 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { NgxUiLoaderModule } from 'ngx-ui-loader';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, NgxUiLoaderModule],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',

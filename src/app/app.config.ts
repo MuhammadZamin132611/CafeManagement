@@ -1,12 +1,36 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { ApplicationConfig, importProvidersFrom } from '@angular/core';
 import { provideRouter } from '@angular/router';
-import { routes } from './app.routes';
 import { provideHttpClient } from '@angular/common/http';
+import {
+  NgxUiLoaderModule,
+  NgxUiLoaderConfig,
+  SPINNER,
+  POSITION,
+  PB_DIRECTION,
+  NgxUiLoaderHttpModule,
+  NgxUiLoaderRouterModule,
+} from 'ngx-ui-loader';
+import { routes } from './app.routes';
+
+const ngxUiLoaderConfig: NgxUiLoaderConfig = {
+  fgsColor: '#7b1fa2',
+  fgsSize: 100,
+  fgsType: SPINNER.squareJellyBox,
+  pbColor: '#7b1fa2',
+  text: 'Loading...',
+  textColor: '#ffffff',
+  textPosition: POSITION.centerCenter,
+  hasProgressBar: false
+};
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
-    provideHttpClient()
-  ]
+    provideHttpClient(),
+    importProvidersFrom(
+      NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),
+      NgxUiLoaderRouterModule,
+      NgxUiLoaderHttpModule.forRoot({ showForeground: true })
+    ),
+  ],
 };
