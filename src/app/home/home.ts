@@ -20,7 +20,6 @@ export class Home implements OnInit {
   constructor(private dialog: MatDialog,
     private userService: User,
     private router: Router,
-    private snackbarService: Snackbar
   ) { }
 
   ngOnInit(): void {
@@ -28,7 +27,6 @@ export class Home implements OnInit {
       next: (response: any) => {
         this.router.navigate(['/cafe/dashboard']);
       }, error: (error: any) => {
-        this.snackbarService.openSnackBar(error, '');
         console.log(error.error?.message);
       }
     })
