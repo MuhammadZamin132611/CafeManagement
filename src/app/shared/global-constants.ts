@@ -12,6 +12,8 @@ export class GlobalConstants {
 
     public static contactNumberRegex: string = "^[e0-9]{10,10}$";
 
+    public static priceRegex: string = "^[0-9]+(\\.[0-9]{1,2})?$";
+
     // Variable
     public static error: string = "error";
 }
