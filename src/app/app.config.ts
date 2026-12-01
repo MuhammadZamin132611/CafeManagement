@@ -1,12 +1,11 @@
 import { ApplicationConfig, importProvidersFrom } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withRouterConfig } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import {
   NgxUiLoaderModule,
   NgxUiLoaderConfig,
   SPINNER,
   POSITION,
-  PB_DIRECTION,
   NgxUiLoaderHttpModule,
   NgxUiLoaderRouterModule,
 } from 'ngx-ui-loader';
@@ -26,7 +25,10 @@ const ngxUiLoaderConfig: NgxUiLoaderConfig = {
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideRouter(routes),
+    provideRouter(
+      routes,
+      withRouterConfig({ paramsInheritanceStrategy: 'always' })
+    ),
     provideHttpClient(withInterceptors([tokenInterceptor])),
     importProvidersFrom(
       NgxUiLoaderModule.forRoot(ngxUiLoaderConfig),

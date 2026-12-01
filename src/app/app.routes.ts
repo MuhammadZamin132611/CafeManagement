@@ -1,39 +1,42 @@
 import { Routes } from '@angular/router';
 import { Home } from './home/home';
 import { Fulllayout } from './fulllayout/fulllayout';
-import { RouteGuardService } from './services/route-guard-service';
+import { routeGuardsGuard } from './services/route-guards-guard';
+import { guestGuard } from './services/guest-guard';
 
 export const routes: Routes = [
-    { path: '', component: Home },
+    {
+        path: '',
+        component: Home,
+        canActivate: [guestGuard]
+    },
     {
         path: 'cafe',
         component: Fulllayout,
+        canActivate: [routeGuardsGuard],
+        data: { expectedRole: ['admin', 'user'] },
         children: [
             {
                 path: '',
-                redirectTo: '/cafe/dashboard',
+                redirectTo: 'dashboard',
                 pathMatch: 'full',
             },
             {
                 path: 'dashboard',
                 loadChildren: () =>
                     import('./dashboard/dashboard.routes').then((m) => m.DashboardRoutes),
-                canActivate: [RouteGuardService],
-                data: {
-                    expectedRole: ['admin', 'user']
-                }
+                data: { expectedRole: ['admin', 'user'] }
             },
             {
                 path: '',
                 loadChildren: () =>
                     import('./material-component/material.routes').then((m) => m.MaterialRoutes),
-                canActivate: [RouteGuardService],
-                data: {
-                    expectedRole: ['admin', 'user']
-                }
+                data: { expectedRole: ['admin', 'user'] }
             },
         ]
     },
-
-    { path: '**', component: Home }
+    {
+        path: '**',
+        redirectTo: ''
+    }
 ];
