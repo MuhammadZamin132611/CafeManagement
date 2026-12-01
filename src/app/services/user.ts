@@ -25,7 +25,13 @@ export class User {
         })
     }
 
-    checkToken(){
-        return this.httpClient.get(this.url+"/checkToken");
+    checkToken() {
+        return this.httpClient.get(this.url + "/checkToken");
+    }
+
+    changePassword(data: any) {
+        return this.httpClient.post(this.url + "/user/changePassword", data, {
+            headers: new HttpHeaders().set('Content-Type', 'application/json')
+        })
     }
 }

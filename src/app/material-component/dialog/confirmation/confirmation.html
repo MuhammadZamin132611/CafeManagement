@@ -1,0 +1,23 @@
+<mat-toolbar color="primary" class="!bg-[#7b1fa2] !text-white">
+    <mat-toolbar-row class="flex justify-between items-center w-full">
+        <span class="text-lg font-medium">Confirmation</span>
+        <button mat-icon-button mat-dialog-close class="!text-white" aria-label="Close dialog">
+            <mat-icon>close</mat-icon>
+        </button>
+    </mat-toolbar-row>
+</mat-toolbar>
+
+<mat-dialog-content class="mat-typography">
+    <h6>Are you sure you want to {{ details.message }}?</h6>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-raised-button color="warn" mat-dialog-close>
+        <mat-icon>cancel</mat-icon>
+        <span>No</span>
+    </button>
+    <button mat-raised-button color="primary" (click)="handleChangeAction()">
+        <mat-icon>check_circle</mat-icon>
+        <span>Yes</span>
+    </button>
+</mat-dialog-actions>

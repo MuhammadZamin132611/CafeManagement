@@ -1,1 +1,11 @@
-<p>sidebar works!</p>
+<mat-nav-list>
+    @for (menuItem of menuItems.getMenuItem(); track menuItem.state) {
+    @if (menuItem.type === 'link' && (menuItem.role === '' || menuItem.role === userRole)) {
+    <a mat-list-item appAccordionLink appAccordionToggle [routerLink]="['/cafe', menuItem.state]"
+        routerLinkActive="selected" [attr.group]="menuItem.state">
+        <mat-icon matListItemIcon>{{ menuItem.icon }}</mat-icon>
+        <span matListItemTitle>{{ menuItem.name }}</span>
+    </a>
+    }
+    }
+</mat-nav-list>
