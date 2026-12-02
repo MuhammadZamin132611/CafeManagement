@@ -34,4 +34,12 @@ export class ProductService {
             headers: new HttpHeaders().set('Content-Type', 'application/json')
         });
     }
+
+    getProductByCategory(id: any) {
+        return this.http.get(this.url + '/getByCategory/' + id);
+    }
+
+    getById(id: any) {
+        return this.http.get(this.url + '/getById/' + id);
+    }
 }

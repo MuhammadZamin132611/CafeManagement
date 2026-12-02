@@ -22,4 +22,8 @@ export class CategoryService {
     getCategory() {
         return this.http.get(this.url + '/get');
     }
+
+    getFilteredCategorys() {
+        return this.http.get(this.url + '/get?filterValue=true');
+    }
 }
